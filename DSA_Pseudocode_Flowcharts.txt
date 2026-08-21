@@ -1,0 +1,248 @@
+DSA PRACTICE SHEET
+PSEUDOCODE AND FLOWCHARTS
+========================================
+
+SECTION 1: PSEUDOCODE PROBLEMS
+========================================
+
+PC-1: PRIME NUMBER CHECKER
+--------------------------
+
+Problem:
+Take a positive integer N > 1 as input and check whether it is Prime
+or Not Prime. Test possible factors only up to sqrt(N).
+
+Pseudocode:
+
+START
+
+INPUT N
+
+IF N <= 1 THEN
+    OUTPUT "Invalid input"
+    STOP
+END IF
+
+isPrime <- TRUE
+i <- 2
+
+WHILE i * i <= N DO
+
+    IF N MOD i = 0 THEN
+        isPrime <- FALSE
+        BREAK
+    END IF
+
+    i <- i + 1
+
+END WHILE
+
+IF isPrime = TRUE THEN
+    OUTPUT "Prime"
+ELSE
+    OUTPUT "Not Prime"
+END IF
+
+STOP
+
+Example:
+Input: 61
+Output: Prime
+
+Example:
+Input: 8
+Output: Not Prime
+
+Why sqrt(N) is efficient:
+If N has a factor greater than sqrt(N), its corresponding paired factor
+must be smaller than sqrt(N). Therefore, checking factors only up to
+sqrt(N) is sufficient.
+
+
+PC-2: NUMBER DIGIT REVERSAL
+---------------------------
+
+Problem:
+Take an integer N as input and reverse its digits using remainder
+and integer division operations.
+
+Pseudocode:
+
+START
+
+INPUT N
+
+reversed <- 0
+
+WHILE N > 0 DO
+
+    digit <- N MOD 10
+
+    reversed <- reversed * 10 + digit
+
+    N <- N DIV 10
+
+END WHILE
+
+OUTPUT reversed
+
+STOP
+
+Example:
+Input: 1234
+Output: 4321
+
+Example:
+Input: 806
+Output: 608
+
+Explanation of the mathematical operations:
+
+N MOD 10 extracts the last digit.
+
+reversed * 10 + digit appends the extracted digit to the reversed
+number.
+
+N DIV 10 removes the last digit from N.
+
+
+========================================
+SECTION 2: FLOWCHART PROBLEMS
+========================================
+
+FC-1: PRIME NUMBER FLOWCHART
+----------------------------
+
+The following is an ASCII representation of the flowchart.
+It can be redrawn using standard flowchart symbols in a document.
+
+                    +----------------+
+                    |     START      |
+                    +-------+--------+
+                            |
+                            v
+                    +----------------+
+                    |    INPUT N     |
+                    +-------+--------+
+                            |
+                            v
+                    +----------------+
+                    |    N <= 1 ?     |
+                    +-------+--------+
+                       YES / \ NO
+                          /   \
+                         v     v
+              +----------------+   +----------------+
+              | OUTPUT "Invalid"|   | isPrime <-    |
+              |    input"       |   | TRUE          |
+              +-------+--------+   | i <- 2        |
+                      |            +-------+--------+
+                      |                    |
+                      v                    v
+                  +-------+        +----------------+
+                  |  END  |        |  i * i <= N ? |
+                  +-------+        +-------+--------+
+                                     YES / \ NO
+                                        /   \
+                                       v     v
+                               +----------------+  +----------------+
+                               |  N MOD i = 0 ? |  | isPrime = TRUE?|
+                               +-------+--------+  +-------+--------+
+                                  YES / \ NO         YES / \ NO
+                                     /   \              /     \
+                                    v     v             v       v
+                          +---------------+    +-----------+ +----------------+
+                          | isPrime <-    |    | OUTPUT    | | OUTPUT         |
+                          | FALSE        |    | "Prime"   | | "Not Prime"    |
+                          +-------+-------+    +-----+-----+ +-------+--------+
+                                  |                  |               |
+                                  v                  v               v
+                              +-------+          +-------+         +-------+
+                              |  END  |          |  END  |         |  END  |
+                              +-------+          +-------+         +-------+
+
+If N MOD i is NOT 0:
+    i <- i + 1
+    return to the decision: i * i <= N ?
+
+
+Standard flowchart symbols to use when drawing:
+- START/END: Oval
+- INPUT/OUTPUT: Parallelogram
+- PROCESS: Rectangle
+- DECISION: Diamond
+- FLOW: Arrows
+
+
+FC-2: NUMBER DIGIT REVERSAL FLOWCHART
+-------------------------------------
+
+The following is an ASCII representation of the flowchart.
+It can be redrawn using standard flowchart symbols in a document.
+
+                    +----------------+
+                    |     START      |
+                    +-------+--------+
+                            |
+                            v
+                    +----------------+
+                    |    INPUT N     |
+                    +-------+--------+
+                            |
+                            v
+                    +----------------+
+                    | reversed <- 0  |
+                    +-------+--------+
+                            |
+                            v
+                    +----------------+
+                    |     N > 0 ?    |
+                    +-------+--------+
+                       YES / \ NO
+                          /   \
+                         v     v
+              +--------------------+    +----------------+
+              | digit <- N MOD 10  |    | OUTPUT         |
+              +---------+----------+    | reversed       |
+                        |               +-------+--------+
+                        v                       |
+              +--------------------+             v
+              | reversed <-       |         +-------+
+              | reversed*10+digit |         |  END  |
+              +---------+----------+         +-------+
+                        |
+                        v
+              +--------------------+
+              | N <- N DIV 10      |
+              +---------+----------+
+                        |
+                        |
+                        +--------------------+
+                                             |
+                                             v
+                                      Return to:
+                                      "N > 0 ?"
+
+Standard flowchart symbols to use when drawing:
+- START/END: Oval
+- INPUT/OUTPUT: Parallelogram
+- PROCESS: Rectangle
+- DECISION: Diamond
+- FLOW: Arrows
+
+
+========================================
+END OF PSEUDOCODE AND FLOWCHART SECTION
+========================================
+
+SUBMISSION CHECK:
+[ ] PC-1 completed
+[ ] PC-2 completed
+[ ] FC-1 completed
+[ ] FC-2 completed
+[ ] Java file contains TC-1
+[ ] Java file contains TC-2
+[ ] Java file contains TC-3
+[ ] Java file contains SC-1
+[ ] Java file contains SC-2
+[ ] Java file contains SC-3
